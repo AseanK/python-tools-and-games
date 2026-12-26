@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/AseanK/beginner-python-games" target="_blank">
+  <a href="https://github.com/AseanK/python-tools-and-games" target="_blank">
     <img src="../../images/logo.png" width = "2560px" height = "200px">
   </a>
 </p>
@@ -26,9 +26,16 @@ The game offers two difficulty levels: Easy and Hard. You can choose the difficu
 
 
 ## How to play
-1. Fork the repo by clicking the fork logo the on top right <img src="../../images/fork.png" width="300" height="60">
-2. Clone the repo `git clone git@github.com:AseanK/beginner-python-games.git`
-3. Head to the snake_game folder
-4. Ensure that you have the required sound files (eat.wav and die.wav) in the `snake_game` directory.
-5. Run the game using python command `python game.py`
+Clone the full repository so the game can use its bundled
+[`package_installer.py`](../../utils/package_installer.py). You don't need to
+install a package named `utils` from PyPI.
 
+```sh
+git clone https://github.com/AseanK/python-tools-and-games.git
+cd python-tools-and-games
+python Games/snake_game/game.py
+```
+
+You can also run `python game.py` from `Games/snake_game`. The game checks for
+Pygame on startup and uses the local requirements file to install it if missing.
+Keep `eat.wav` and `die.wav` alongside `game.py`.
