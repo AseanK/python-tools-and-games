@@ -1,11 +1,20 @@
 import turtle
 import time
 import random
-import winsound
+import sys
+from pathlib import Path
 from constants import *
 
-from utils import package_installer
-package_installer.install_dependencies()
+GAME_DIR = Path(__file__).resolve().parent
+
+# Import the repository's installer even if a third-party "utils" package is installed.
+sys.path.insert(0, str(GAME_DIR.parents[1] / "utils"))
+try:
+    import package_installer
+finally:
+    sys.path.pop(0)
+
+package_installer.install_dependencies(GAME_DIR / "requirements.txt", check_updates=False)
 
 import pygame
 
@@ -22,8 +31,8 @@ current_difficulty = "easy"
 
 pygame.mixer.init()  # Initialize the mixer module
 
-eat_sound = pygame.mixer.Sound('eat.wav')
-die_sound = pygame.mixer.Sound('die.wav')
+eat_sound = pygame.mixer.Sound(str(GAME_DIR / 'eat.wav'))
+die_sound = pygame.mixer.Sound(str(GAME_DIR / 'die.wav'))
 
 # Screen setup
 game_screen = turtle.Screen()
@@ -232,7 +241,6 @@ while True:
             snake_food.goto(x, y)
             add_segment()
             eat_sound.play()
-            winsound.PlaySound('snake_game/eat.wav', winsound.SND_ASYNC)
             game_delay -= DELAY_DECREMENT
             current_score += SCORE_INCREMENT
             if current_score > high_score:
